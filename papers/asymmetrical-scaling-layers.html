@@ -6,6 +6,21 @@
   <title>Asymmetrical Scaling Layers for Stable Network Pruning – Pierre Wolinski</title>
   <meta name="description" content="This work introduces scaling layers inserted before each layer of a network so that training dynamics remain stable as the width tends to infinity.">
   <link rel="canonical" href="https://pierre-wolinski.fr/papers/asymmetrical-scaling-layers.html">
+  <link rel="stylesheet" href="paper.css">
+  
+  <!-- Partage sur les réseaux (Open Graph) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pierre Wolinski">
+  <meta property="og:title" content="Asymmetrical Scaling Layers for Stable Network Pruning – Pierre Wolinski">
+  <meta property="og:description" content="A fixed scaling layer before each layer makes SGD resilient to width changes, with learning rates close to 1; asymmetric scalings give ScaLP, a stable pruning method.">
+  <meta property="og:url" content="https://pierre-wolinski.fr/papers/asymmetrical-scaling-layers.html">
+  <meta property="og:image" content="https://pierre-wolinski.fr/papers/img/asymmetrical-scaling-layers-fig1-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- À décommenter quand la figure clé est en ligne (idéalement 1200×630 px) :
+  <meta property="og:image" content="https://pierre-wolinski.fr/papers/img/higher-order-information.png">
+  -->
+  <meta name="twitter:card" content="summary">
 
   <!-- Google Scholar (Highwire Press tags) -->
   <meta name="citation_title" content="Asymmetrical Scaling Layers for Stable Network Pruning">
@@ -41,35 +56,87 @@
   ],
   "datePublished": "2020",
   "url": "https://pierre-wolinski.fr/papers/asymmetrical-scaling-layers.html",
-  "abstract": "We propose a new training setup, called ScaLa, and a new pruning algorithm based on it, called ScaLP. The new training setup ScaLa is designed to make standard Stochastic Gradient Descent resilient to layer width changes. It consists in adding a fixed well-chosen scaling layer before each linear or convolutional layer. This results in an overall learning behavior that is more independent of the layer widths, especially with respect to optimal learning rates, which stay close to 1. Beyond the usual choice of scaling each input by the factor 1/ √ #fan-in, we also propose a family of asymmetric scaling factors: this promotes learning some neurons faster than others. The pruning algorithm ScaLP is a combination of ScaLa with asymmetrical scaling, and weight penalties. With ScaLP, the nal pruned architecture is roughly independent of the layer widths in the initial network.",
+  "abstract": "We propose a new training setup, called ScaLa, and a new pruning algorithm based on it, called ScaLP. The new training setup ScaLa is designed to make standard Stochastic Gradient Descent resilient to layer width changes. It consists in adding a fixed well-chosen scaling layer before each linear or convolutional layer. This results in an overall learning behavior that is more independent of the layer widths, especially with respect to optimal learning rates, which stay close to 1. Beyond the usual choice of scaling each input by the factor 1/√#fan-in, we also propose a family of asymmetric scaling factors: this promotes learning some neurons faster than others. The pruning algorithm ScaLP is a combination of ScaLa with asymmetrical scaling, and weight penalties. With ScaLP, the final pruned architecture is roughly independent of the layer widths in the initial network.",
   "sameAs": [
     "https://hal.science/hal-05524815"
   ]
 }
   </script>
-
-  <style>
-    body { font-family: Georgia, "Times New Roman", serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #222; background: #fff; }
-    h1 { font-size: 1.6rem; line-height: 1.3; margin-bottom: .4rem; }
-    .authors { font-size: 1.05rem; margin: .2rem 0; }
-    .venue { font-style: italic; margin: .2rem 0 .8rem; }
-    .note { font-size: .9rem; color: #555; }
-    pre { background: #f5f5f5; padding: .8rem; overflow-x: auto; font-size: .85rem; }
-    footer { margin-top: 2.5rem; font-size: .9rem; }
-    a { color: #1a4f8b; }
-  </style>
 </head>
 <body>
+  <nav class="crumbs"><a href="https://pierre-wolinski.fr/">Pierre Wolinski</a> › <a href="https://pierre-wolinski.fr/#works">Publications</a></nav>
   <main>
     <h1>Asymmetrical Scaling Layers for Stable Network Pruning</h1>
     <p class="authors"><a href="https://pierre-wolinski.fr/">Pierre Wolinski</a>, Guillaume Charpiat, Yann Ollivier</p>
     <p class="venue">Draft, 2020</p>
     <p class="links"><a href="pdf/Wolinski2019_Asymmetrical_Scaling_for_Stable_Network_Pruning.pdf">Draft</a></p>
-
+    
     <h2>Abstract</h2>
-    <p>We propose a new training setup, called ScaLa, and a new pruning algorithm based on it, called ScaLP. The new training setup ScaLa is designed to make standard Stochastic Gradient Descent resilient to layer width changes. It consists in adding a fixed well-chosen scaling layer before each linear or convolutional layer. This results in an overall learning behavior that is more independent of the layer widths, especially with respect to optimal learning rates, which stay close to 1. Beyond the usual choice of scaling each input by the factor 1/ √ #fan-in, we also propose a family of asymmetric scaling factors: this promotes learning some neurons faster than others. The pruning algorithm ScaLP is a combination of ScaLa with asymmetrical scaling, and weight penalties. With ScaLP, the nal pruned architecture is roughly independent of the layer widths in the initial network.</p>
+    <p>We propose a new training setup, called ScaLa, and a new pruning algorithm based on it, called ScaLP. The new training setup ScaLa is designed to make standard Stochastic Gradient Descent resilient to layer width changes. It consists in adding a fixed well-chosen scaling layer before each linear or convolutional layer. This results in an overall learning behavior that is more independent of the layer widths, especially with respect to optimal learning rates, which stay close to 1. Beyond the usual choice of scaling each input by the factor 1/√#fan-in, we also propose a family of asymmetric scaling factors: this promotes learning some neurons faster than others. The pruning algorithm ScaLP is a combination of ScaLa with asymmetrical scaling, and weight penalties. With ScaLP, the final pruned architecture is roughly independent of the layer widths in the initial network.</p>
+    
+    <h2>Figures</h2>
 
-    <h2>BibTeX</h2>
+    <figure class="paper-fig narrow" id="fig1">
+      <a href="img/asymmetrical-scaling-layers-fig1.svg"><img src="img/asymmetrical-scaling-layers-fig1.svg" width="365" height="163" loading="lazy"
+         alt="Diagram of a neuron preceded by a scaling layer: the inputs x1, x2, x3, … are multiplied by fixed factors σ1, σ2, σ3, … (S = Diag((σk)k)), then fed to a neuron with trained weights w̃k; the output, the sum of w̃k σk xk, equals the sum of wk xk, i.e. w̃ᵀSx = wᵀx."></a>
+      <figcaption><strong>Figure 1:</strong> The new model for the simple neuron.</figcaption>
+    </figure>
+
+    <figure class="paper-fig wide" id="fig3">
+      <div class="subfigs">
+        <figure class="subfig">
+          <a href="img/asymmetrical-scaling-layers-fig3a.svg"><img src="img/asymmetrical-scaling-layers-fig3a.svg" width="411" height="319" loading="lazy"
+             alt="Best validation accuracy of a fully-connected network with one linear hidden layer on CIFAR-10, versus the number of neurons in the hidden layer (300 to 100,000, log scale). With a scaling layer (solid lines), accuracy stays near 0.38 at all widths; without scaling (dashed lines, learning rates 0.1 to 0.00001), accuracy drops when the width grows for most learning rates."></a>
+          <figcaption>(a)</figcaption>
+        </figure>
+        <figure class="subfig">
+          <a href="img/asymmetrical-scaling-layers-fig3b.svg"><img src="img/asymmetrical-scaling-layers-fig3b.svg" width="411" height="319" loading="lazy"
+             alt="Number of epochs needed to reach the best validation accuracy, same linear network, versus the width. With a scaling layer (uniform, 1/(k^.5 log(k)) or 1/k), about 100 epochs at all widths; without scaling, from about 20 to 450 epochs depending on the learning rate and the width."></a>
+          <figcaption>(b)</figcaption>
+        </figure>
+        <figure class="subfig">
+          <a href="img/asymmetrical-scaling-layers-fig3c.svg"><img src="img/asymmetrical-scaling-layers-fig3c.svg" width="411" height="319" loading="lazy"
+             alt="Best validation accuracy of a fully-connected network with one ReLU hidden layer on CIFAR-10, versus the width. With a scaling layer (solid lines), accuracy stays between about 0.59 and 0.65 at all widths; without scaling (dashed lines), it varies strongly with the width for most learning rates."></a>
+          <figcaption>(c)</figcaption>
+        </figure>
+        <figure class="subfig">
+          <a href="img/asymmetrical-scaling-layers-fig3d.svg"><img src="img/asymmetrical-scaling-layers-fig3d.svg" width="411" height="319" loading="lazy"
+             alt="Number of epochs needed to reach the best validation accuracy, same ReLU network, versus the width: from about 50 to 1000 epochs depending on the setup and the width."></a>
+          <figcaption>(d)</figcaption>
+        </figure>
+      </div>
+      <figcaption><strong>Figure 3:</strong> Results of the training of neural networks with one hidden layer of size <var>N</var>&nbsp;∈&nbsp;[3&nbsp;·&nbsp;10<sup>2</sup>,&nbsp;10<sup>5</sup>] on CIFAR-10, with two setups of activations functions: identity (top) and ReLU (bottom). Figures (3a) and (3c) show their best accuracies on the validation set. Figures (3b) and (3d) show the number of epochs necessary to reach it, up to 1000 epochs. Continuous lines correspond to experiments with a scaling layer, and the dotted lines correspond to experiments without it. Each point corresponds to an average over 3 runs and each run is early stopped if any improvement has been made during 50 epochs.</figcaption>
+    </figure>
+
+    <figure class="paper-fig wide" id="fig6">
+      <div class="subfigs trois">
+        <figure class="subfig">
+          <a href="img/asymmetrical-scaling-layers-fig6a.svg"><img src="img/asymmetrical-scaling-layers-fig6a.svg" width="410" height="304" loading="lazy"
+             alt="Bar chart for ScaLP with group-Lasso penalty and uniform scaling, fully-connected network on MNIST: final number of neurons in the 1st layer, the 2nd layer and the classifier, for initial widths 250, 500, 1000 and 2000 (grey bars). In the 2nd layer, the final width grows with the initial width (about 250, 500, 950 and 1650 neurons). Accuracies: 98.62 %, 98.77 %, 98.65 %, 98.63 %."></a>
+          <figcaption>(a)</figcaption>
+        </figure>
+        <figure class="subfig">
+          <a href="img/asymmetrical-scaling-layers-fig6b.svg"><img src="img/asymmetrical-scaling-layers-fig6b.svg" width="410" height="304" loading="lazy"
+             alt="Same bar chart for ScaLP with group-Lasso penalty and scaling 1/(k^.5 log(k)): about 175 neurons in the 1st layer and about 45 in the 2nd layer, whatever the initial width. Accuracies: 98.49 %, 98.46 %, 98.56 %, 98.51 %."></a>
+          <figcaption>(b)</figcaption>
+        </figure>
+        <figure class="subfig">
+          <a href="img/asymmetrical-scaling-layers-fig6c.svg"><img src="img/asymmetrical-scaling-layers-fig6c.svg" width="410" height="304" loading="lazy"
+             alt="Same bar chart for BN-Lasso: the final width grows with the initial width, from about 150 to 1200 neurons in the 1st layer and from about 50 to 1100 in the 2nd layer. Accuracies: 98.02 %, 98.05 %, 98.12 %, 98.21 %."></a>
+          <figcaption>(c)</figcaption>
+        </figure>
+      </div>
+      <figcaption><strong>Figure 6:</strong> Final number of neurons for different pruning setups and different widths of the initial networks. Grey bars show the initial number of neurons (250, 500, 1000 or 2000).</figcaption>
+    </figure>
+    
+    <h2>Resources</h2>
+    <ul>
+      <li>Slides: <a href="pdf/asymmetrical-scaling-layers-slides.pdf">PDF</a> (MANOLO Workshop on Growing Neural Networks)</li>
+      <!-- <li>Video: <a href="https://…">[séminaire, date]</a></li> -->
+    </ul>
+
+    <h2>How to cite</h2>
+    <p class="cite">P. Wolinski. Asymmetrical Scaling Layers for Stable Network Pruning, 2020.</p>
     <pre>@misc{wolinski2020asymmetrical,
   title     = {Asymmetrical Scaling Layers for Stable Network Pruning},
   author    = {Wolinski, Pierre and Charpiat, Guillaume and Ollivier, Yann},
@@ -77,6 +144,6 @@
   url       = {https://pierre-wolinski.fr/papers/pdf/Wolinski2019_Asymmetrical_Scaling_for_Stable_Network_Pruning.pdf}
 }</pre>
   </main>
-  <footer><a href="https://pierre-wolinski.fr/">← Pierre Wolinski – homepage</a></footer>
+  <footer><a href="https://pierre-wolinski.fr/">← Pierre Wolinski – homepage</a> · <a href="https://pierre-wolinski.fr/#works">All publications</a></footer>
 </body>
 </html>

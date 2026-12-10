@@ -35,3 +35,8 @@ footer { margin-top: 2.5rem; font-size: .9rem; }
 .ov { text-decoration: overline; }
 /* aligner à gauche les longues sous-légendes */
 .paper-fig > .subfig figcaption { text-align: left; }
+/* Figure étroite (schéma) : image et légende limitées à 32rem, centrées. */
+.paper-fig.narrow > a > img { max-width: 32rem; }
+.paper-fig.narrow > figcaption { max-width: 32rem; }
+/* Trois sous-figures sur une ligne si la place le permet, sinon deux puis une, ou une par ligne. */
+.paper-fig .subfigs.trois .subfig { flex: 1 1 18rem; max-width: 22rem; }
