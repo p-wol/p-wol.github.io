@@ -6,6 +6,20 @@
   <title>An Equivalence between Bayesian Priors and Penalties in Variational Inference – Pierre Wolinski</title>
   <meta name="description" content="In machine learning, it is common to optimize the parameters of a probabilistic model, modulated by an ad hoc regularization term that penalizes…">
   <link rel="canonical" href="https://pierre-wolinski.fr/papers/bayesian-priors-penalties.html">
+  <link rel="stylesheet" href="paper.css">
+
+  <!-- Partage sur les réseaux (Open Graph) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Pierre Wolinski">
+  <meta property="og:title" content="An Equivalence between Bayesian Priors and Penalties in Variational Inference">
+  <meta property="og:description" content="In machine learning, it is common to optimize the parameters of a probabilistic model, modulated by an ad hoc regularization term that penalizes…">
+  <meta property="og:url" content="https://pierre-wolinski.fr/papers/bayesian-priors-penalties.html">
+  <!-- À décommenter quand la figure clé est en ligne (1200×630 px), et passer twitter:card à summary_large_image :
+  <meta property="og:image" content="https://pierre-wolinski.fr/papers/img/bayesian-priors-penalties-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  -->
+  <meta name="twitter:card" content="summary">
 
   <!-- Google Scholar (Highwire Press tags) -->
   <meta name="citation_title" content="An Equivalence between Bayesian Priors and Penalties in Variational Inference">
@@ -48,19 +62,9 @@
   ]
 }
   </script>
-
-  <style>
-    body { font-family: Georgia, "Times New Roman", serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #222; background: #fff; }
-    h1 { font-size: 1.6rem; line-height: 1.3; margin-bottom: .4rem; }
-    .authors { font-size: 1.05rem; margin: .2rem 0; }
-    .venue { font-style: italic; margin: .2rem 0 .8rem; }
-    .note { font-size: .9rem; color: #555; }
-    pre { background: #f5f5f5; padding: .8rem; overflow-x: auto; font-size: .85rem; }
-    footer { margin-top: 2.5rem; font-size: .9rem; }
-    a { color: #1a4f8b; }
-  </style>
 </head>
 <body>
+  <nav class="crumbs"><a href="https://pierre-wolinski.fr/">Pierre Wolinski</a> › <a href="https://pierre-wolinski.fr/#works">Publications</a></nav>
   <main>
     <h1>An Equivalence between Bayesian Priors and Penalties in Variational Inference</h1>
     <p class="authors"><a href="https://pierre-wolinski.fr/">Pierre Wolinski</a>, Guillaume Charpiat, Yann Ollivier</p>
@@ -70,7 +74,17 @@
     <h2>Abstract</h2>
     <p>In machine learning, it is common to optimize the parameters of a probabilistic model, modulated by an ad hoc regularization term that penalizes some values of the parameters. Regularization terms appear naturally in Variational Inference, a tractable way to approximate Bayesian posteriors: the loss to optimize contains a Kullback-Leibler divergence term between the approximate posterior and a Bayesian prior. We fully characterize the regularizers that can arise according to this procedure, and provide a systematic way to compute the prior corresponding to a given penalty. Such a characterization can be used to discover constraints over the penalty function, so that the overall procedure remains Bayesian.</p>
 
-    <h2>BibTeX</h2>
+    <!-- À décommenter quand il y a des ressources :
+    <h2>Resources</h2>
+    <ul>
+      <li>Slides: <a href="pdf/bayesian-priors-penalties-slides.pdf">PDF</a> ([lieu, date de l'exposé])</li>
+      <li>Poster: <a href="pdf/bayesian-priors-penalties-poster.pdf">PDF</a></li>
+      <li>Video: <a href="https://…">[séminaire, date]</a></li>
+    </ul>
+    -->
+
+    <h2>How to cite</h2>
+    <p class="cite">P. Wolinski, G. Charpiat, and Y. Ollivier. An Equivalence between Bayesian Priors and Penalties in Variational Inference. arXiv preprint arXiv:2002.00178, 2020.</p>
     <pre>@misc{wolinski2020equivalence,
   title     = {An Equivalence between Bayesian Priors and Penalties in Variational Inference},
   author    = {Wolinski, Pierre and Charpiat, Guillaume and Ollivier, Yann},
@@ -79,6 +93,6 @@
   archivePrefix = {arXiv}
 }</pre>
   </main>
-  <footer><a href="https://pierre-wolinski.fr/">← Pierre Wolinski – homepage</a></footer>
+  <footer><a href="https://pierre-wolinski.fr/">← Pierre Wolinski – homepage</a> · <a href="https://pierre-wolinski.fr/#works">All publications</a></footer>
 </body>
 </html>
